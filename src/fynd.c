@@ -131,6 +131,10 @@ static int contains(CuStr name, CuStr pattern, int fold)
 {
     size_t i;
     size_t j;
+    if (!fold) {
+        size_t at;
+        return cu_str_find(name, pattern, &at);
+    }
     if (pattern.len > name.len)
         return 0;
     for (i = 0; i <= name.len - pattern.len; ++i) {
