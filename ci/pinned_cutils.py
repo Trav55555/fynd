@@ -58,8 +58,8 @@ def load_pin():
         raise PinError("manifest revision does not match CUTILS_REVISION")
     # files binds the whole include/src inventory; sources is the compiled subset.
     files = policy["files"]
-    if not isinstance(files, dict) or len(files) != 26 or "include/cu.h" not in files:
-        raise PinError("manifest requires include/cu.h and exactly 25 C sources")
+    if not isinstance(files, dict) or len(files) != 28 or "include/cu.h" not in files:
+        raise PinError("manifest requires include/cu.h and exactly 27 C sources")
     for name, entry in files.items():
         if name != "include/cu.h" and not re.fullmatch(r"src/cu_[a-z0-9_]+\.c", name):
             raise PinError("invalid manifest path: " + name)
